@@ -8,18 +8,13 @@ public interface ICompressPrompt
     Task<CompressOptions?> AskAsync(IReadOnlyList<string> files, CancellationToken cancellationToken);
 }
 
-public interface IMetadataPrompt
-{
-    Task<MetadataChange?> AskAsync(IReadOnlyList<string> files, CancellationToken cancellationToken);
-}
-
 public interface IPhotoEditPrompt
 {
     Task<PhotoAdjustments?> AskAsync(IReadOnlyList<string> files, CancellationToken cancellationToken);
 }
 
 /// <summary>The windows the Windows app provides for the image tools that need choices.</summary>
-public sealed record ImageDialogs(ICropPrompt Crop, ICompressPrompt Compress, IMetadataPrompt Metadata, IPhotoEditPrompt Edit, IPortalPrompt? Portal = null);
+public sealed record ImageDialogs(ICropPrompt Crop, ICompressPrompt Compress, IPhotoEditPrompt Edit, IPortalPrompt? Portal = null);
 
 /// <summary>Base for tools that ask once, then process each image with the answer.</summary>
 public abstract class DialogImageOperation<TChoice> : IOperation where TChoice : class
@@ -103,23 +98,6 @@ public sealed class CompressImagesOperation(ICompressPrompt prompt) : DialogImag
             return;
         result.Note = $"{ImageCompressor.FormatBytes(_before)} → {ImageCompressor.FormatBytes(_after)}"
             + (_missed > 0 ? $". {_missed} couldn't reach the target size and were made as small as possible." : "");
-    }
-}
-
-public sealed class EditMetadataOperation(IMetadataPrompt prompt) : DialogImageOperation<MetadataChange>
-{
-    public override string Id => "image.metadata";
-    public override string Label => "Metadata";
-    public override string Glyph => Glyphs.Tag;
-
-    protected override Task<MetadataChange?> AskAsync(IReadOnlyList<string> files, CancellationToken cancellationToken) =>
-        prompt.AskAsync(files, cancellationToken);
-
-    protected override string Process(string file, MetadataChange change, OperationContext context, OperationResult result)
-    {
-        var output = change.OverwriteOriginal ? file : context.OutputPathFor(file, Path.GetExtension(file), "-edited");
-        MetadataEditor.Write(file, output, change);
-        return output;
     }
 }
 

@@ -7,8 +7,8 @@ namespace Quickey.Core.Images;
 public static class ImageOperations
 {
     /// <param name="quickTools">
-    /// Include the one-click compress, fit-1920 and strip-metadata tools. The Windows app replaces
-    /// them with the Compress and Metadata windows, which do the same and more.
+    /// Include the one-click compress and fit-1920 tools. The Windows app replaces
+    /// them with the Compress window, which does the same and more.
     /// </param>
     public static IEnumerable<IOperation> All(bool quickTools = true)
     {
@@ -31,8 +31,6 @@ public static class ImageOperations
             image.Trim();
             image.ResetPage();
         });
-        if (quickTools)
-            yield return new TransformImageOperation("image.strip", "Strip info", Glyphs.Shield, "-clean", image => image.Strip());
         yield return new CombineImagesToPdfOperation();
     }
 }

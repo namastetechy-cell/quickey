@@ -98,7 +98,13 @@ public class CompressTests : IDisposable
     public void Strips_metadata_unless_asked_to_keep_it()
     {
         var photo = Photo();
-        MetadataEditor.Write(photo, photo, new MetadataChange { Make = "Canon" });
+        using (var tagged = new MagickImage(photo))
+        {
+            var exif = new ExifProfile();
+            exif.SetValue(ExifTag.Make, "Canon");
+            tagged.SetProfile(exif);
+            tagged.Write(photo);
+        }
 
         var stripped = ImageCompressor.Compress(photo, new CompressOptions());
         var kept = ImageCompressor.Compress(photo, new CompressOptions { KeepMetadata = true });
@@ -147,7 +153,8 @@ public class CompressTests : IDisposable
 
         var ids = OperationRegistry.CreateDefault(FakeDialogs.With()).For(OperationCategory.Tools, png).Select(o => o.Id).ToList();
 
-        Assert.Equal(["image.compress", "image.crop", "image.edit", "image.metadata"], ids.Take(4));
+        Assert.Equal(["image.compress", "image.crop", "image.edit"], ids.Take(3));
+        Assert.DoesNotContain("image.metadata", ids);
         Assert.DoesNotContain("image.strip", ids);
         Assert.DoesNotContain("image.resize.1920", ids);
     }

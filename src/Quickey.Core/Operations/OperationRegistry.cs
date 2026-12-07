@@ -29,7 +29,7 @@ public sealed class OperationRegistry
 
     /// <summary>
     /// Every operation that runs on any platform: images and PDF. The image tools that need choices
-    /// (crop, compress, metadata, edit) come from the app's windows; without them, quick one-click
+    /// (crop, compress, edit) come from the app's windows; without them, quick one-click
     /// versions are offered instead. Scanned PDFs need OCR to give text.
     /// </summary>
     public static OperationRegistry CreateDefault(Images.ImageDialogs? dialogs = null, Text.ITextRecognizer? ocr = null, Documents.SheetChooser? sheets = null)
@@ -43,7 +43,6 @@ public sealed class OperationRegistry
                 registry.Add(new Images.PortalPhotoOperation(dialogs.Portal));
             registry.Add(new Images.CropImageOperation(dialogs.Crop));
             registry.Add(new Images.EditPhotoOperation(dialogs.Edit));
-            registry.Add(new Images.EditMetadataOperation(dialogs.Metadata));
         }
         return registry
             .AddRange(Images.ImageOperations.All(quickTools: dialogs is null))

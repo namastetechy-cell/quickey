@@ -5,7 +5,7 @@ using Quickey.Core.Images;
 
 namespace Quickey.App.Tests;
 
-/// <summary>Drives the compress, metadata and edit windows (Windows only, runs in CI).</summary>
+/// <summary>Drives the compress and edit windows (Windows only, runs in CI).</summary>
 public class ToolWindowTests : IDisposable
 {
     private readonly string _folder = Directory.CreateTempSubdirectory("quickey-tools-").FullName;
@@ -46,43 +46,6 @@ public class ToolWindowTests : IDisposable
             var options = window.Options()!;
             window.Finish(options);
             Assert.Equal(CompressMode.Preset, (await window.Result)!.Mode);
-        });
-    }
-
-    [Fact]
-    public void Metadata_window_shows_tags_and_only_writes_changed_fields()
-    {
-        var a = Photo("a.jpg");
-        var b = Photo("b.jpg");
-        MetadataEditor.Write(a, a, new MetadataChange { Make = "Nikon", Artist = "Asha" });
-        MetadataEditor.Write(b, b, new MetadataChange { Make = "Nikon", Artist = "Ravi" });
-
-        Sta.Run(async () =>
-        {
-            var window = new MetadataWindow([a, b]);
-            window.Show();
-
-            Assert.Equal("Nikon", window.FieldNamed("Camera make").Box.Text); // shared
-            Assert.Equal("", window.FieldNamed("Author").Box.Text);            // differs
-
-            window.FieldNamed("Copyright").Box.Text = "© Studio";
-            var change = window.Change()!;
-            Assert.Equal("© Studio", change.Copyright);
-            Assert.Null(change.Artist); // untouched: each photo keeps its own
-            Assert.Null(change.Make);
-
-            window.FieldNamed("Date taken").Box.Text = "whenever";
-            Assert.Null(window.Change());
-
-            window.FieldNamed("Date taken").Box.Text = "2024-05-01 14:30";
-            window.RemoveLocation(); // box already empty here: must still count as a change
-            window.Overwrite = true;
-            change = window.Change()!;
-            Assert.Equal("", change.Location);
-            Assert.True(change.OverwriteOriginal);
-
-            window.Finish(change);
-            Assert.Same(change, await window.Result);
         });
     }
 
