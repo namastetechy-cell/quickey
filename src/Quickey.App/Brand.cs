@@ -19,7 +19,7 @@ public static class Brand
     /// <summary>"Get Pro" opens the website's pricing, which offers the dollar and India (UPI) checkouts.</summary>
     public static readonly string CheckoutUrl = Website + "#pricing";
 
-    public static readonly string SupportEmail = "";
+    public static readonly string SupportEmail = "help.morfpop@gmail.com";
 
     /// <summary>Public repo whose GitHub Releases hold the installers; also the auto-update feed.</summary>
     public const string UpdateFeed = "https://github.com/namastetechy-cell/quickey-releases";
