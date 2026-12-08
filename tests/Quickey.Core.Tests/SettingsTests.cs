@@ -40,7 +40,7 @@ public class SettingsTests : IDisposable
 
         var output = context.OutputPathFor(_temp.File("photo.png"), "webp");
 
-        Assert.Equal(Path.Combine(_temp.Path, "Quickey", "photo.webp"), output);
-        Assert.True(Directory.Exists(Path.Combine(_temp.Path, "Quickey")));
+        Assert.Equal(Path.Combine(_temp.Path, "MorfPop", "photo.webp"), output);
+        Assert.True(Directory.Exists(Path.Combine(_temp.Path, "MorfPop")));
     }
 }

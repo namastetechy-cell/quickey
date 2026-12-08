@@ -4,7 +4,7 @@ using Velopack.Sources;
 namespace Quickey.App.Services;
 
 /// <summary>
-/// Background updates via Velopack. A downloaded update is applied when Quickey quits (or right away
+/// Background updates via Velopack. A downloaded update is applied when MorfPop quits (or right away
 /// if the user clicks the notification). Does nothing for dev builds or when no feed URL is set.
 /// </summary>
 public sealed class UpdateService(Func<string> feedUrl, TrayIcon tray)
@@ -30,7 +30,7 @@ public sealed class UpdateService(Func<string> feedUrl, TrayIcon tray)
                 return;
             await _manager.DownloadUpdatesAsync(update);
             _pending = update;
-            tray.Notify("Quickey update ready", $"Version {update.TargetFullRelease.Version} installs when you quit. Click to restart now.",
+            tray.Notify("MorfPop update ready", $"Version {update.TargetFullRelease.Version} installs when you quit. Click to restart now.",
                 onClick: () => _manager.ApplyUpdatesAndRestart(update.TargetFullRelease));
         }
         catch (Exception)

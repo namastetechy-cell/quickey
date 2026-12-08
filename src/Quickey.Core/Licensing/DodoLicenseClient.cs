@@ -5,7 +5,7 @@ using System.Text.Json.Serialization;
 namespace Quickey.Core.Licensing;
 
 /// <summary>
-/// Which Dodo Payments environment to ask, and which products' keys count as Quickey licenses
+/// Which Dodo Payments environment to ask, and which products' keys count as MorfPop licenses
 /// (keys for any other product are rejected).
 /// </summary>
 public sealed record LicenseServer(Uri BaseUri, IReadOnlyList<string> ProductIds)
@@ -48,7 +48,7 @@ public sealed class DodoLicenseClient(HttpClient http, LicenseServer server, Tim
                 case HttpStatusCode.Forbidden:
                     return new(false, "That license key isn't active. It may have been refunded or disabled.", null);
                 case HttpStatusCode.UnprocessableEntity:
-                    return new(false, "This key is already active on 2 PCs. In Quickey's Settings on one of them, click Deactivate, then try again.", null);
+                    return new(false, "This key is already active on 2 PCs. In MorfPop's Settings on one of them, click Deactivate, then try again.", null);
             }
             if (!response.IsSuccessStatusCode)
                 return new(false, "The license server had a problem. Please try again in a few minutes.", null);
@@ -66,7 +66,7 @@ public sealed class DodoLicenseClient(HttpClient http, LicenseServer server, Tim
         {
             // Activated against someone else's product: release the seat and refuse.
             await TryDeactivateAsync(key, activation.Id, cancellationToken);
-            return new(false, "That key isn't a Quickey license.", null);
+            return new(false, "That key isn't a MorfPop license.", null);
         }
 
         return new(true, null, new LicenseRecord(key, activation.Id, activation.Customer?.Email, _clock.GetUtcNow()));

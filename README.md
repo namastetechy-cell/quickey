@@ -1,6 +1,6 @@
-<p align="center"><img src="docs/icon.png" width="96" alt="Quickey icon"></p>
+<p align="center"><img src="docs/icon.png" width="96" alt="MorfPop icon"></p>
 
-# Quickey
+# MorfPop
 
 Drag-and-key file conversion for Windows. Start dragging files in File Explorer, tap a key, and drop
 them onto a wheel of options. Everything runs on your PC; nothing is uploaded.
@@ -12,14 +12,14 @@ them onto a wheel of options. Everything runs on your PC; nothing is uploaded.
 | **Alt**       | Actions | Copy path, copy name, copy image, copy to…, move to…, open terminal here, share |
 
 Tap another key mid-drag to switch wheels. **Esc** or dropping in the middle cancels. Keys are changeable
-in Settings. You can also right-click files → **Convert with Quickey** (Windows 11: *Show more options*).
+in Settings. You can also right-click files → **Convert with MorfPop** (Windows 11: *Show more options*).
 
 Excel → CSV, Excel → Word (a table per sheet) and PDF → Word (editable text, headings, images, table
-rows as tab-aligned lines; OCR for scans) are done by Quickey itself and work without Office.
+rows as tab-aligned lines; OCR for scans) are done by MorfPop itself and work without Office.
 Excel workbooks with several sheets ask which to convert (the current sheet is the default, or pick
 all / specific sheets); "Don't ask again" and Settings make it automatic.
 
-Results are saved next to the original (or in a `Quickey` subfolder) and **never overwrite** anything:
+Results are saved next to the original (or in a `MorfPop` subfolder) and **never overwrite** anything:
 `photo.png` → `photo.webp`, then `photo (1).webp`, …
 
 ## Free vs Pro
@@ -50,8 +50,8 @@ dotnet test tests/Quickey.Core.Tests          # engine tests (also run on Linux/
 dotnet run --project src/Quickey.App          # Windows only
 ```
 
-Installer: push to `main` and download the `Quickey-<version>` artifact from the Actions run, or tag
-`v0.1.0` to publish a GitHub Release. It contains `Quickey-win-Setup.exe` (per-user install, no admin).
+Installer: push to `main` and download the `MorfPop-<version>` artifact from the Actions run, or tag
+`v0.1.0` to publish a GitHub Release. It contains `MorfPop-win-Setup.exe` (per-user install, no admin).
 
 ## Requirements
 

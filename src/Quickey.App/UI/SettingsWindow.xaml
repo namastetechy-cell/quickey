@@ -1,7 +1,7 @@
 <Window x:Class="Quickey.App.UI.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Quickey Settings" Width="520" SizeToContent="Height" ResizeMode="CanMinimize"
+        Title="MorfPop Settings" Width="520" SizeToContent="Height" ResizeMode="CanMinimize"
         WindowStartupLocation="CenterScreen" Icon="/Assets/quickey.ico"
         Background="#FAFAFC" FontFamily="Segoe UI" FontSize="13">
     <Window.Resources>
@@ -34,7 +34,7 @@
         <TextBlock Style="{StaticResource Section}" Text="How it works" />
         <TextBlock Style="{StaticResource Hint}">
             Start dragging files in File Explorer, then tap a key to open a wheel. Drop onto an option to run it.
-            Your files never leave this PC. You can also right-click files and choose “Convert with Quickey”.
+            Your files never leave this PC. You can also right-click files and choose “Convert with MorfPop”.
         </TextBlock>
 
         <TextBlock Style="{StaticResource Section}" Text="Keys" />
@@ -59,14 +59,14 @@
 
         <TextBlock Style="{StaticResource Section}" Text="Behaviour" />
         <CheckBox x:Name="ExplorerOnly" Content="Only open the wheel for drags from File Explorer and the desktop" />
-        <CheckBox x:Name="Subfolder" Content="Save results in a “Quickey” subfolder instead of next to the original" />
+        <CheckBox x:Name="Subfolder" Content="Save results in a “MorfPop” subfolder instead of next to the original" />
         <CheckBox x:Name="Notifications" Content="Show a notification when a conversion finishes" />
-        <CheckBox x:Name="StartWithWindows" Content="Start Quickey when I sign in" />
+        <CheckBox x:Name="StartWithWindows" Content="Start MorfPop when I sign in" />
         <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
             <TextBlock Text="Excel workbooks with several sheets" VerticalAlignment="Center" Margin="0,0,10,0" />
             <ComboBox x:Name="ExcelSheets" Width="170" />
         </StackPanel>
-        <CheckBox x:Name="ContextMenuOption" Content="Add “Convert with Quickey” to the right-click menu" />
+        <CheckBox x:Name="ContextMenuOption" Content="Add “Convert with MorfPop” to the right-click menu" />
 
         <TextBlock Style="{StaticResource Section}" Text="License" />
         <TextBlock x:Name="LicenseStatus" TextWrapping="Wrap" />
@@ -79,7 +79,7 @@
             <Button x:Name="ActivateButton" Grid.Column="1" Style="{StaticResource Primary}" Margin="8,0,0,0" Content="Activate" Click="OnActivate" />
         </Grid>
         <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
-            <Button x:Name="GetPro" Style="{StaticResource Primary}" Content="Get Quickey Pro" Click="OnGetPro" Margin="0,0,8,0" />
+            <Button x:Name="GetPro" Style="{StaticResource Primary}" Content="Get MorfPop Pro" Click="OnGetPro" Margin="0,0,8,0" />
             <Button x:Name="Deactivate" Content="Deactivate on this PC" Padding="12,6" Click="OnDeactivate" />
         </StackPanel>
 

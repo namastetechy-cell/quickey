@@ -9,9 +9,9 @@ namespace Quickey.App;
 /// </summary>
 public static class Brand
 {
-    public const string Name = "Quickey";
+    public const string Name = "MorfPop";
 
-    /// <summary>Quickey Pro ($) and Quickey Pro (India, ₹). A key from either one unlocks Pro.</summary>
+    /// <summary>MorfPop Pro ($) and MorfPop Pro (India, ₹). A key from either one unlocks Pro.</summary>
     public static readonly LicenseServer LicenseServer = new(LicenseServer.Live, ["pdt_0Ntco7pCOsDaHhhmyr56X", "pdt_0NtcoiRCoMwP778upxzsK"]);
 
     public const string Website = "https://namastetechy-cell.github.io/quickey-releases/";
@@ -25,7 +25,7 @@ public static class Brand
     public const string UpdateFeed = "https://github.com/namastetechy-cell/quickey-releases";
 
     /// <summary>Where people download the installer.</summary>
-    public const string DownloadUrl = UpdateFeed + "/releases/latest/download/Quickey-win-Setup.exe";
+    public const string DownloadUrl = UpdateFeed + "/releases/latest/download/MorfPop-win-Setup.exe";
 
     public static bool IsStoreConfigured => LicenseServer.ProductIds.Count > 0;
 }

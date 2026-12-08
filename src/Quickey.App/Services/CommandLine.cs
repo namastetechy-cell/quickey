@@ -1,6 +1,6 @@
 namespace Quickey.App.Services;
 
-/// <summary>Arguments Quickey understands: "--files a b c", "--background", "--settings", and "--quit-for-update" (sent by a newer version).</summary>
+/// <summary>Arguments MorfPop understands: "--files a b c", "--background", "--settings", and "--quit-for-update" (sent by a newer version).</summary>
 public sealed record CommandLine(IReadOnlyList<string> Files, bool Background, bool OpenSettings, bool QuitForUpdate = false)
 {
     public static CommandLine Parse(IReadOnlyList<string> args)

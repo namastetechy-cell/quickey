@@ -40,7 +40,7 @@ public partial class SettingsWindow : Window
         StartWithWindows.IsChecked = ShellIntegration.StartsWithWindows;
         ContextMenuOption.IsChecked = ShellIntegration.IsContextMenuRegistered;
 
-        Version.Text = $"Quickey {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3)}";
+        Version.Text = $"MorfPop {Assembly.GetExecutingAssembly().GetName().Version?.ToString(3)}";
         _license.Changed += OnLicenseChanged;
         Closed += (_, _) => _license.Changed -= OnLicenseChanged;
         RefreshLicense();
@@ -59,7 +59,7 @@ public partial class SettingsWindow : Window
             return;
         }
         LicenseStatus.Text = pro
-            ? $"Quickey Pro is active on this PC{(record?.CustomerEmail is { } email ? $" ({email})" : "")}. Unlimited conversions."
+            ? $"MorfPop Pro is active on this PC{(record?.CustomerEmail is { } email ? $" ({email})" : "")}. Unlimited conversions."
             : $"Free version: {_usage.RemainingToday} of {UsageTracker.FreeDailyConversions} conversions left today. File actions are always free.";
         ActivatePanel.Visibility = pro ? Visibility.Collapsed : Visibility.Visible;
         Deactivate.Visibility = record is null ? Visibility.Collapsed : Visibility.Visible;
@@ -88,7 +88,7 @@ public partial class SettingsWindow : Window
     private async void OnDeactivate(object sender, RoutedEventArgs e)
     {
         if (MessageBox.Show(this, "Remove the license from this PC? You can activate it again here or on another PC.",
-                "Deactivate Quickey Pro", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
+                "Deactivate MorfPop Pro", MessageBoxButton.OKCancel, MessageBoxImage.Question) == MessageBoxResult.OK)
             await _license.DeactivateAsync();
     }
 

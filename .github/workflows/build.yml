@@ -47,11 +47,11 @@ jobs:
       - name: Package installer
         run: |
           dotnet tool install -g vpk
-          vpk pack --packId Quickey --packVersion ${{ steps.version.outputs.value }} --packDir publish --mainExe Quickey.exe --packTitle Quickey --icon src/Quickey.App/Assets/quickey.ico --outputDir Releases
+          vpk pack --packId MorfPop --packVersion ${{ steps.version.outputs.value }} --packDir publish --mainExe MorfPop.exe --packTitle MorfPop --icon src/Quickey.App/Assets/quickey.ico --outputDir Releases
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Quickey-${{ steps.version.outputs.value }}
+          name: MorfPop-${{ steps.version.outputs.value }}
           path: Releases/
 
       - name: GitHub Release
@@ -60,7 +60,7 @@ jobs:
           # A fine-grained token with Contents: read and write on quickey-releases (this repo is private,
           # so customers download and update from that public one).
           GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
-        run: gh release create v${{ steps.version.outputs.value }} Releases/* --repo namastetechy-cell/quickey-releases --title "Quickey ${{ steps.version.outputs.value }}" --notes "Quickey ${{ steps.version.outputs.value }} for Windows 10 and 11. Download Quickey-win-Setup.exe below."
+        run: gh release create v${{ steps.version.outputs.value }} Releases/* --repo namastetechy-cell/quickey-releases --title "MorfPop ${{ steps.version.outputs.value }}" --notes "MorfPop ${{ steps.version.outputs.value }} for Windows 10 and 11. Download MorfPop-win-Setup.exe below."
 
   core-linux:
     # The conversion engine is cross-platform; this catches regressions fast without a Windows runner.

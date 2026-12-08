@@ -8,6 +8,7 @@ namespace Quickey.App.Licensing;
 /// <summary>Stores the activation encrypted to the current Windows user, so the file is useless on another PC.</summary>
 public sealed class DpapiLicenseStore(string path) : ILicenseStore
 {
+    // Kept from when the app was called Quickey, so licenses saved then still decrypt.
     private static readonly byte[] Entropy = "Quickey.License.v1"u8.ToArray();
 
     public LicenseRecord? Load()

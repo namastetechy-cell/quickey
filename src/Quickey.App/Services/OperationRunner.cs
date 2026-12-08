@@ -15,8 +15,8 @@ public sealed class OperationRunner(Entitlements entitlements, Func<AppSettings>
             var left = entitlements.RemainingToday;
             tray.Notify("Daily limit reached",
                 left == 0
-                    ? $"The free version converts {UsageTracker.FreeDailyConversions} files a day. Click to get Quickey Pro for unlimited conversions."
-                    : $"Only {left} free conversions left today, and this needs {files.Count}. Click to get Quickey Pro.",
+                    ? $"The free version converts {UsageTracker.FreeDailyConversions} files a day. Click to get MorfPop Pro for unlimited conversions."
+                    : $"Only {left} free conversions left today, and this needs {files.Count}. Click to get MorfPop Pro.",
                 isError: true, onClick: showUpgrade);
             return;
         }

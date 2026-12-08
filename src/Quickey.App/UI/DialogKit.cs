@@ -7,7 +7,7 @@ using System.Windows.Media.Imaging;
 
 namespace Quickey.App.UI;
 
-/// <summary>Shared look for Quickey's tool windows: dark surface, indigo accent, Segoe UI.</summary>
+/// <summary>Shared look for MorfPop's tool windows: dark surface, indigo accent, Segoe UI.</summary>
 internal static class DialogKit
 {
     public static readonly Brush Accent = Frozen(Color.FromRgb(0x63, 0x66, 0xF1));

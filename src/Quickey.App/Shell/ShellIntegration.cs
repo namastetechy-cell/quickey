@@ -8,7 +8,7 @@ namespace Quickey.App.Shell;
 /// </summary>
 public static class ShellIntegration
 {
-    private const string VerbKey = @"Software\Classes\{0}\shell\Quickey";
+    private const string VerbKey = @"Software\Classes\{0}\shell\MorfPop";
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private static readonly string[] Targets = ["*", "Directory"];
 
@@ -28,7 +28,7 @@ public static class ShellIntegration
         foreach (var target in Targets)
         {
             using var verb = Registry.CurrentUser.CreateSubKey(string.Format(VerbKey, target));
-            verb.SetValue("MUIVerb", "Convert with Quickey");
+            verb.SetValue("MUIVerb", "Convert with MorfPop");
             verb.SetValue("Icon", $"\"{ExecutablePath}\",0");
             // Show for multi-selections too; each file arrives as its own launch and is batched over IPC.
             verb.SetValue("MultiSelectModel", "Player");
@@ -48,15 +48,33 @@ public static class ShellIntegration
         get
         {
             using var key = Registry.CurrentUser.OpenSubKey(RunKey);
-            return key?.GetValue("Quickey") is not null;
+            return key?.GetValue("MorfPop") is not null;
         }
         set
         {
             using var key = Registry.CurrentUser.CreateSubKey(RunKey);
             if (value)
-                key.SetValue("Quickey", $"\"{ExecutablePath}\" --background");
+                key.SetValue("MorfPop", $"\"{ExecutablePath}\" --background");
             else
-                key.DeleteValue("Quickey", throwOnMissingValue: false);
+                key.DeleteValue("MorfPop", throwOnMissingValue: false);
+        }
+    }
+
+    /// <summary>
+    /// Removes what the app registered while it was called Quickey (its "Convert with Quickey" menu
+    /// item and its startup entry), so the renamed app doesn't run or show twice.
+    /// </summary>
+    public static void RemoveLegacyQuickeyEntries()
+    {
+        try
+        {
+            foreach (var target in Targets)
+                Registry.CurrentUser.DeleteSubKeyTree($@"Software\Classes\{target}\shell\Quickey", throwOnMissingSubKey: false);
+            using var run = Registry.CurrentUser.OpenSubKey(RunKey, writable: true);
+            run?.DeleteValue("Quickey", throwOnMissingValue: false);
+        }
+        catch (Exception ex) when (ex is UnauthorizedAccessException or System.Security.SecurityException or System.IO.IOException)
+        {
         }
     }
 

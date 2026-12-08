@@ -15,6 +15,7 @@ public static class Program
             .Run();
 
         AppPaths.MigrateFromLegacyLocation();
+        AppPaths.MigrateFromQuickey();
         using var instance = SingleInstance.TryAcquire(args);
         if (instance is null)
             return; // Already running: arguments were handed over.

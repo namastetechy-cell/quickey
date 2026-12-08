@@ -49,15 +49,15 @@ public sealed class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
-        Log.Info($"Quickey {Log.Version} starting on {Environment.OSVersion}");
+        Log.Info($"MorfPop {Log.Version} starting on {Environment.OSVersion}");
 
-        // Quickey runs all day in the tray: a bug in one feature must not take the whole app down
+        // MorfPop runs all day in the tray: a bug in one feature must not take the whole app down
         // (and with it the drag hooks). Log it, tell the user, keep running.
         DispatcherUnhandledException += (_, args) =>
         {
             Log.Error("Unhandled UI exception", args.Exception);
             args.Handled = true;
-            _tray?.Notify("Quickey hit a problem", "It's still running. Details are in the log (tray menu → Open log folder).", isError: true);
+            _tray?.Notify("MorfPop hit a problem", "It's still running. Details are in the log (tray menu → Open log folder).", isError: true);
         };
         TaskScheduler.UnobservedTaskException += (_, args) =>
         {
@@ -69,7 +69,8 @@ public sealed class App : Application
 
         var firstRun = !File.Exists(AppPaths.Settings);
         _settings = _settingsStore.Load();
-        if (firstRun)
+        // Settings carried over from Quickey still need the renamed menu item and startup entry.
+        if (firstRun || AppPaths.MigratedFromQuickey)
         {
             _settingsStore.Save(_settings);
             ShellIntegration.StartsWithWindows = _settings.StartWithWindows;
@@ -116,7 +117,7 @@ public sealed class App : Application
         catch (InvalidOperationException ex)
         {
             Log.Error("Hooks failed", ex);
-            _tray.Notify("Quickey can't watch drags", ex.Message + " The right-click menu still works.", isError: true);
+            _tray.Notify("MorfPop can't watch drags", ex.Message + " The right-click menu still works.", isError: true);
         }
 
         // Hooks don't always survive sleep or the lock screen; reinstall them on the way back.
@@ -141,8 +142,9 @@ public sealed class App : Application
 
         RefreshStatus();
         if (_instance.PreviousVersion is { } previous)
-            _tray.Notify("Quickey updated", $"Now running {Log.Version} (was {previous}).");
-        if (firstRun)
+            _tray.Notify("MorfPop updated", $"Now running {Log.Version} (was {previous}).");
+        // Settings carried over from Quickey still need the renamed menu item and startup entry.
+        if (firstRun || AppPaths.MigratedFromQuickey)
             OpenSettings();
         Handle(_startup);
     }
@@ -151,7 +153,7 @@ public sealed class App : Application
     {
         if (command.QuitForUpdate)
         {
-            Log.Info("A newer Quickey started; quitting so it can take over");
+            Log.Info("A newer MorfPop started; quitting so it can take over");
             Quit();
             return;
         }
@@ -162,7 +164,7 @@ public sealed class App : Application
         if (command.Files.Count == 0)
             return;
 
-        // Explorer launches Quickey once per selected file; collect them for a moment into one batch.
+        // Explorer launches MorfPop once per selected file; collect them for a moment into one batch.
         _pendingFiles.AddRange(command.Files.Where(f => !_pendingFiles.Contains(f, StringComparer.OrdinalIgnoreCase)));
         _filesBatch.Stop();
         _filesBatch.Start();

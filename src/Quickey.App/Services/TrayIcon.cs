@@ -11,7 +11,7 @@ public sealed class TrayIcon : IDisposable
     private readonly WinForms.NotifyIcon _icon;
     private readonly WinForms.ToolStripMenuItem _status = new() { Enabled = false };
     private readonly WinForms.ToolStripMenuItem _pause = new("Pause");
-    private readonly WinForms.ToolStripMenuItem _getPro = new("Get Quickey Pro…");
+    private readonly WinForms.ToolStripMenuItem _getPro = new("Get MorfPop Pro…");
     private Action? _balloonClick;
 
     public TrayIcon(Action openSettings, Action togglePause, Action getPro, Action openLog, Action quit)
@@ -35,7 +35,7 @@ public sealed class TrayIcon : IDisposable
             _getPro,
             new WinForms.ToolStripSeparator(),
             new WinForms.ToolStripMenuItem("Open log folder", null, (_, _) => openLog()),
-            new WinForms.ToolStripMenuItem("Quit Quickey", null, (_, _) => quit()),
+            new WinForms.ToolStripMenuItem("Quit MorfPop", null, (_, _) => quit()),
         ]);
         _icon.DoubleClick += (_, _) => openSettings();
         _icon.BalloonTipClicked += (_, _) => _balloonClick?.Invoke();
@@ -46,7 +46,7 @@ public sealed class TrayIcon : IDisposable
         _pause.Text = paused ? "Resume" : "Pause";
         _getPro.Visible = !isPro && Brand.CheckoutUrl != "";
         var state = paused ? "Paused" : testingBuild ? "Testing build, unlimited" : isPro ? "Pro" : $"Free: {remainingToday} conversions left today";
-        _status.Text = $"Quickey {Log.Version} · {state}";
+        _status.Text = $"MorfPop {Log.Version} · {state}";
         // NotifyIcon tooltips are limited to 63 characters.
         var tip = $"{Brand.Name} {Log.Version} – {state}";
         _icon.Text = tip.Length <= 63 ? tip : tip[..63];

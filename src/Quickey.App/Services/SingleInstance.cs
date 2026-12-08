@@ -6,15 +6,15 @@ using System.Text.Json;
 namespace Quickey.App.Services;
 
 /// <summary>
-/// Keeps one Quickey per user. Later launches (e.g. from the Explorer menu, once per selected file)
+/// Keeps one MorfPop per user. Later launches (e.g. from the Explorer menu, once per selected file)
 /// hand their arguments to the running instance over a named pipe and exit, unless the later
 /// launch is a newer version: then the old instance is asked to quit (or, if it predates that
-/// handshake, stopped) and the new one takes over. Otherwise installing an update while Quickey
+/// handshake, stopped) and the new one takes over. Otherwise installing an update while MorfPop
 /// was running left the old version in charge.
 /// </summary>
 public sealed class SingleInstance : IDisposable
 {
-    private static readonly string Name = "Quickey-" + Environment.UserName;
+    private static readonly string Name = "MorfPop-" + Environment.UserName;
     private readonly Mutex _mutex;
     private readonly CancellationTokenSource _stop = new();
 
@@ -26,7 +26,7 @@ public sealed class SingleInstance : IDisposable
 
     public event Action<string[]>? ArgumentsReceived;
 
-    /// <summary>The version that ran before this one, if different: Quickey was just updated.</summary>
+    /// <summary>The version that ran before this one, if different: MorfPop was just updated.</summary>
     public string? PreviousVersion { get; }
 
     public const string QuitForUpdateArgument = "--quit-for-update";
@@ -43,11 +43,11 @@ public sealed class SingleInstance : IDisposable
         var running = ReadRunningVersion();
         if (IsNewer(Log.Version, running))
         {
-            Log.Info($"Quickey {Log.Version} replacing running {running ?? "older version"}");
+            Log.Info($"MorfPop {Log.Version} replacing running {running ?? "older version"}");
             Forward([QuitForUpdateArgument]);
             if (WaitFor(mutex, TimeSpan.FromSeconds(8)) || (StopOtherInstances() && WaitFor(mutex, TimeSpan.FromSeconds(5))))
                 return Started(mutex);
-            Log.Error("Couldn't replace the running Quickey");
+            Log.Error("Couldn't replace the running MorfPop");
         }
 
         mutex.Dispose();
@@ -116,7 +116,7 @@ public sealed class SingleInstance : IDisposable
                     other.Kill();
                     other.WaitForExit(3000);
                     stopped = true;
-                    Log.Info($"Stopped old Quickey process {other.Id}");
+                    Log.Info($"Stopped old MorfPop process {other.Id}");
                 }
                 catch (Exception ex) when (ex is InvalidOperationException or System.ComponentModel.Win32Exception)
                 {

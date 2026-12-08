@@ -24,7 +24,7 @@ internal static class StaWorker
         })
         {
             IsBackground = true,
-            Name = "Quickey Office worker",
+            Name = "MorfPop Office worker",
         };
         thread.SetApartmentState(ApartmentState.STA);
         thread.Start();

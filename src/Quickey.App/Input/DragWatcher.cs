@@ -87,7 +87,7 @@ public sealed class DragWatcher : IDisposable
             return;
 
         var started = new TaskCompletionSource<int>(TaskCreationOptions.RunContinuationsAsynchronously);
-        _thread = new Thread(() => Run(started)) { IsBackground = true, Name = "Quickey input hooks" };
+        _thread = new Thread(() => Run(started)) { IsBackground = true, Name = "MorfPop input hooks" };
         _thread.Start();
 
         var error = started.Task.GetAwaiter().GetResult();

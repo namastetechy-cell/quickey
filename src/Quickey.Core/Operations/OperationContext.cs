@@ -7,7 +7,7 @@ public sealed class OperationContext(OutputLocation outputLocation = OutputLocat
     public OutputLocation OutputLocation { get; } = outputLocation;
 
     /// <summary>
-    /// Picks a path for an output file next to <paramref name="source"/> (or in a "Quickey" subfolder),
+    /// Picks a path for an output file next to <paramref name="source"/> (or in a "MorfPop" subfolder),
     /// never overwriting anything: "photo.png", then "photo (1).png", "photo (2).png"...
     /// </summary>
     public string OutputPathFor(string source, string newExtension, string? suffix = null)
@@ -15,7 +15,7 @@ public sealed class OperationContext(OutputLocation outputLocation = OutputLocat
         var folder = Path.GetDirectoryName(Path.GetFullPath(source))!;
         if (OutputLocation == OutputLocation.QuickeySubfolder)
         {
-            folder = Path.Combine(folder, "Quickey");
+            folder = Path.Combine(folder, "MorfPop");
             Directory.CreateDirectory(folder);
         }
         var baseName = Path.GetFileNameWithoutExtension(source) + (suffix ?? "");

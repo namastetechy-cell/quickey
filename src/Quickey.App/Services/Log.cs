@@ -4,7 +4,7 @@ using System.Reflection;
 namespace Quickey.App.Services;
 
 /// <summary>
-/// A small rolling text log at %LocalAppData%\Quickey\Data\quickey.log, so a problem on someone's PC
+/// A small rolling text log at %AppData%\MorfPop\morfpop.log, so a problem on someone's PC
 /// can be diagnosed from the file. Never throws; logging must not be what breaks the app.
 /// </summary>
 public static class Log
@@ -12,7 +12,7 @@ public static class Log
     private const long MaxBytes = 1_000_000;
     private static readonly object Gate = new();
 
-    public static string FilePath => Path.Combine(AppPaths.Root, "quickey.log");
+    public static string FilePath => Path.Combine(AppPaths.Root, "morfpop.log");
 
     public static string Version { get; } =
         Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0] ?? "?";

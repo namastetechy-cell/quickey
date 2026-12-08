@@ -1,8 +1,8 @@
-# How Quickey works
+# How MorfPop works
 
 ## The drag-and-key wheel
 
-Windows has no public "a file drag started" event, so Quickey watches input instead:
+Windows has no public "a file drag started" event, so MorfPop watches input instead:
 
 1. **Low-level hooks** (`Input/DragWatcher.cs`). `WH_MOUSE_LL` notes a left-button press and when the
    pointer has moved past the system drag threshold. `WH_KEYBOARD_LL` watches for Shift/Ctrl/Alt
@@ -21,13 +21,13 @@ Windows has no public "a file drag started" event, so Quickey watches input inst
 The hook can't tell a file drag from a rubber-band selection; in that case the wheel opens with
 "Move here to see options" and closes on release. Harmless.
 
-**Integrity levels:** an elevated Quickey can't receive drops from a non-elevated Explorer (UIPI), so the
-manifest pins `asInvoker`. Never run Quickey as administrator.
+**Integrity levels:** an elevated MorfPop can't receive drops from a non-elevated Explorer (UIPI), so the
+manifest pins `asInvoker`. Never run MorfPop as administrator.
 
 ## Right-click menu
 
 `Shell/ShellIntegration.cs` adds a per-user (`HKCU`) verb for files and folders. Explorer launches
-`Quickey.exe --files "<path>"` once per selected file; each launch forwards its arguments over a named
+`MorfPop.exe --files "<path>"` once per selected file; each launch forwards its arguments over a named
 pipe to the running instance (`Services/SingleInstance.cs`), which batches them for 300 ms and opens the
 wheel in click mode.
 
@@ -57,11 +57,14 @@ determined user could reset. That's an accepted trade-off for a low-friction fre
 ## Updates
 
 Velopack. `Program.Main` runs Velopack's hooks first (and removes the registry entries on uninstall).
-When `UpdateUrl` is set in settings, Quickey checks every 6 hours, downloads quietly, and installs on quit.
+When `UpdateUrl` is set in settings, MorfPop checks every 6 hours, downloads quietly, and installs on quit.
 
-## Where Quickey keeps its files
+## Where MorfPop keeps its files
 
-The app installs per user into `%LocalAppData%\Quickey` (Velopack), which the installer replaces
-wholesale. Quickey's own data (settings, license, usage, `quickey.log`, `running-version.txt`) lives
-in `%AppData%\Quickey` instead, so it survives reinstalls and can't block them. Versions up to 0.1.9
-used `%LocalAppData%\Quickey\Data`; the first start of a newer version copies that across.
+The app installs per user into `%LocalAppData%\MorfPop` (Velopack), which the installer replaces
+wholesale. MorfPop's own data (settings, license, usage, `morfpop.log`, `running-version.txt`) lives
+in `%AppData%\MorfPop` instead, so it survives reinstalls and can't block them. Versions up to 0.1.9
+used `%LocalAppData%\Quickey\Data`; the first start of a newer version copies that across. The app was called
+Quickey until 0.3.0: on its first start MorfPop copies settings, usage and license from `%AppData%\Quickey`
+(the DPAPI entropy still says Quickey so that license decrypts), removes Quickey's menu item and startup
+entry, and stops a running Quickey. Source folders and namespaces keep the Quickey codename.

@@ -69,7 +69,7 @@ public sealed class WheelWindow : Window
         _registry = registry;
         _settings = settings;
 
-        Title = "Quickey";
+        Title = "MorfPop";
         WindowStyle = WindowStyle.None;
         ResizeMode = ResizeMode.NoResize;
         AllowsTransparency = true;
