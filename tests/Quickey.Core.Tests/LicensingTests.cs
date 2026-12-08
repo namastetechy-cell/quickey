@@ -143,14 +143,14 @@ public class LicensingTests : IDisposable
     }
 
     [Fact]
-    public void Free_tier_allows_ten_files_a_day_and_resets_at_midnight()
+    public void Free_tier_allows_five_files_a_day_and_resets_at_midnight()
     {
         var usage = new UsageTracker(_temp.File("usage.json"), _clock);
 
-        Assert.True(usage.TryConsume(7));
-        Assert.False(usage.TryConsume(4));
-        Assert.Equal(3, usage.RemainingToday);
         Assert.True(usage.TryConsume(3));
+        Assert.False(usage.TryConsume(3));
+        Assert.Equal(2, usage.RemainingToday);
+        Assert.True(usage.TryConsume(2));
         Assert.Equal(0, usage.RemainingToday);
 
         _clock.Advance(TimeSpan.FromDays(1));
@@ -192,8 +192,8 @@ public class LicensingTests : IDisposable
         var free = new Entitlements(Manager(), usage);
         var convert = new StubOperation(countsTowardLimit: true);
 
-        free.Charge(convert, 4);
-        Assert.Equal(6, usage.RemainingToday);
+        free.Charge(convert, 2);
+        Assert.Equal(3, usage.RemainingToday);
 
         free.Charge(convert, 50);
         Assert.Equal(0, usage.RemainingToday);

@@ -8,7 +8,7 @@ namespace Quickey.Core.Licensing;
 /// </summary>
 public sealed class UsageTracker(string path, TimeProvider? clock = null)
 {
-    public const int FreeDailyConversions = 10;
+    public const int FreeDailyConversions = 5;
 
     private readonly TimeProvider _clock = clock ?? TimeProvider.System;
     private readonly object _gate = new();

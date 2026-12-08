@@ -12,7 +12,7 @@ Download `Quickey-win-Setup.exe` from the latest Actions run, install, then chec
 - [ ] Select 3 PDFs → right-click → Show more options → *Convert with Quickey*: one wheel for all 3, **Ctrl** → Merge.
 - [ ] DOCX → PDF and PPTX → PDF with Office installed; greyed out "Needs Microsoft Word" without it.
 - [ ] Alt wheel: Copy path, Terminal, Share (share sheet opens near the cursor), Move to…
-- [ ] 11th conversion in a day shows the "Daily limit reached" notification.
+- [ ] 6th conversion in a day shows the "Daily limit reached" notification.
 - [ ] Settings: change keys, toggle right-click menu and start with Windows, then reboot.
 - [ ] Uninstall from Settings → Apps: right-click entry and startup entry are gone.
 
