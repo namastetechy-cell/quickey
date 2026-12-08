@@ -7,14 +7,14 @@ them onto a wheel of options. Everything runs on your PC; nothing is uploaded.
 
 | Key (default) | Wheel   | What's on it |
 |---------------|---------|--------------|
-| **Shift**     | Convert | Images ↔ PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF · PDF → PNG, JPG, text, Word · Word/Excel/PowerPoint → PDF, DOCX, XLSX, CSV, PPTX, PNG slides… |
+| **Shift**     | Convert | Images ↔ PNG, JPG, WebP, AVIF, GIF, BMP, TIFF, ICO, PDF · PDF → PNG, JPG, text, Word · Text (.txt, .md, .log) → PDF, Word · Word/Excel/PowerPoint → PDF, DOCX, XLSX, CSV, PPTX, PNG slides… |
 | **Ctrl**      | Tools   | Portal photo (passport 3.5 × 4.5 cm, photo 200 × 230 px, signature 140 × 60 px, or custom size + KB limits), Resize 50%, fit 1920, compress, rotate, trim, square crop, combine images into PDF · PDF merge, split, rotate, compress |
 | **Alt**       | Actions | Copy path, copy name, copy image, copy to…, move to…, open terminal here, share |
 
 Tap another key mid-drag to switch wheels. **Esc** or dropping in the middle cancels. Keys are changeable
 in Settings. You can also right-click files → **Convert with MorfPop** (Windows 11: *Show more options*).
 
-Excel → CSV, Excel → Word (a table per sheet) and PDF → Word (editable text, headings, images, table
+Text → PDF, Text → Word, Excel → CSV, Excel → Word (a table per sheet) and PDF → Word (editable text, headings, images, table
 rows as tab-aligned lines; OCR for scans) are done by MorfPop itself and work without Office.
 Excel workbooks with several sheets ask which to convert (the current sheet is the default, or pick
 all / specific sheets); "Don't ask again" and Settings make it automatic.

@@ -10,6 +10,7 @@ public enum FileKind
     Word,
     Excel,
     PowerPoint,
+    Text,
 }
 
 public static class FileKinds
@@ -51,6 +52,10 @@ public static class FileKinds
         [".pptx"] = FileKind.PowerPoint,
         [".pptm"] = FileKind.PowerPoint,
         [".odp"] = FileKind.PowerPoint,
+
+        [".txt"] = FileKind.Text,
+        [".md"] = FileKind.Text,
+        [".log"] = FileKind.Text,
     };
 
     public static FileKind Detect(string path)

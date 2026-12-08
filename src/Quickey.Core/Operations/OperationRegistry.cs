@@ -47,6 +47,7 @@ public sealed class OperationRegistry
         return registry
             .AddRange(Images.ImageOperations.All(quickTools: dialogs is null))
             .AddRange(Pdf.PdfOperations.All(ocr))
-            .AddRange(Documents.SpreadsheetOperations.All(sheets));
+            .AddRange(Documents.SpreadsheetOperations.All(sheets))
+            .AddRange(Documents.TextOperations.All());
     }
 }
