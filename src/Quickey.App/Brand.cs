@@ -3,16 +3,16 @@ using Quickey.Core.Licensing;
 namespace Quickey.App;
 
 /// <summary>
-/// Store and website details. Licenses are sold through Dodo Payments. Test-mode and live-mode products
-/// have different IDs: when the store goes live, switch <see cref="LicenseServer"/> to
-/// <see cref="LicenseServer.Live"/> with the live product IDs.
+/// Store and website details. Licenses are sold through Dodo Payments (live mode). To test with
+/// test-mode keys, point <see cref="LicenseServer"/> at <see cref="LicenseServer.Test"/> with the
+/// test-mode product IDs, which differ from the live ones.
 /// </summary>
 public static class Brand
 {
     public const string Name = "Quickey";
 
     /// <summary>Quickey Pro ($) and Quickey Pro (India, ₹). A key from either one unlocks Pro.</summary>
-    public static readonly LicenseServer LicenseServer = new(LicenseServer.Test, ["pdt_0NsmUkEZZQ8KjdF2dYczF", "pdt_0NsmVmT0rlv3nM3wjJy0E"]);
+    public static readonly LicenseServer LicenseServer = new(LicenseServer.Live, ["pdt_0Ntco7pCOsDaHhhmyr56X", "pdt_0NtcoiRCoMwP778upxzsK"]);
 
     public const string Website = "https://namastetechy-cell.github.io/quickey-releases/";
 
