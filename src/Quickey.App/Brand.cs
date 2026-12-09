@@ -14,7 +14,7 @@ public static class Brand
     /// <summary>MorfPop Pro ($) and MorfPop Pro (India, ₹). A key from either one unlocks Pro.</summary>
     public static readonly LicenseServer LicenseServer = new(LicenseServer.Live, ["pdt_0Ntco7pCOsDaHhhmyr56X", "pdt_0NtcoiRCoMwP778upxzsK"]);
 
-    public const string Website = "https://namastetechy-cell.github.io/quickey-releases/";
+    public const string Website = "https://morfpop.com/";
 
     /// <summary>"Get Pro" opens the website's pricing, which offers the dollar and India (UPI) checkouts.</summary>
     public static readonly string CheckoutUrl = Website + "#pricing";
